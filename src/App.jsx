@@ -4,7 +4,7 @@ import HeroVideo from "./components/HeroVideo";
 import EventsCalendar from "./components/EventsCalendar";
 import EievTvFeed from "./components/EievTvFeed";
 import NewsSection from "./components/NewsSection";
-import Footer from "./components/footer";
+import Footer from "./components/Footer";
 import OurPartners from "./components/OurPartners";
 
 
