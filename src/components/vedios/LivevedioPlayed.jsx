@@ -1,0 +1,84 @@
+
+import { useRef, useState } from "react";
+import { Play, Pause, Volume2, Maximize } from "lucide-react";
+
+export default function LiveVideoPlayer({ channel }) {
+  const videoRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+
+  const togglePlayback = async () => {
+    if (!videoRef.current) return;
+
+    if (videoRef.current.paused) {
+      try {
+        await videoRef.current.play();
+        setPlaying(true);
+      } catch (error) {
+        console.error("Video playback failed:", error);
+      }
+    } else {
+      videoRef.current.pause();
+      setPlaying(false);
+    }
+  };
+
+  const handleFullscreen = () => {
+    videoRef.current?.requestFullscreen?.();
+  };
+
+  return (
+    <div className="bg-[#10263D] rounded-xl overflow-hidden border border-white/10">
+      <div className="relative aspect-video bg-black">
+        <video
+          ref={videoRef}
+          key={channel.id}
+          src={channel.videoUrl}
+          className="w-full h-full object-contain"
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          controls={false}
+        />
+
+        <div className="absolute left-2 top-2 flex max-w-[calc(100%-1rem)] flex-wrap gap-2 sm:left-4 sm:top-4">
+          <span className="rounded bg-gray-700 px-2 py-1 text-[10px] font-bold text-white sm:px-3 sm:py-1.5 sm:text-xs">
+            {channel.status}
+          </span>
+
+          <span className="max-w-full truncate rounded bg-[#2D66A8] px-2 py-1 text-[10px] font-semibold text-white sm:px-3 sm:py-1.5 sm:text-xs">
+            Watching: {channel.name}
+          </span>
+        </div>
+
+        <button
+  onClick={togglePlayback}
+  aria-label={playing ? "Pause video" : "Play video"}
+  className="absolute inset-0 m-auto flex h-12 w-12 items-center justify-center rounded-full transition hover:scale-110 sm:h-16 sm:w-16"
+>
+  {playing ? (
+    <Pause fill="white" size={28} />
+  ) : (
+    <Play fill="white" size={28} />
+  )}
+</button>
+      </div>
+
+      <div className="flex items-center justify-between gap-3 px-3 py-3 sm:px-4 sm:py-4">
+        <div className="min-w-0">
+          <p className="break-words text-xs font-bold text-white sm:text-sm">
+            THE LIVE STREAM WILL APPEAR HERE
+          </p>
+          <p className="text-[#AAB6C4] text-xs mt-1">
+            Select a channel below to watch.
+          </p>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-3 text-[#AAB6C4] sm:gap-4">
+          <Volume2 size={18} />
+          <button onClick={handleFullscreen} aria-label="Fullscreen">
+            <Maximize size={18} />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

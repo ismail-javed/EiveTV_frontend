@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@import "tailwindcss";
+
+:root {
+  --brand-blue: #2D66A8;
+  --brand-blue-light: #4386CC;
+  --brand-silver: #C2C3C7;
+  --bg-main: #071525;
+  --bg-section: #0B1D30;
+  --bg-card: #10263D;
+  --text-main: #FFFFFF;
+  --text-muted: #AAB6C4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: Arial, sans-serif;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--brand-blue);
+  color: white;
+}
