@@ -1,5 +1,4 @@
-
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import events from "../data/events";
 
 const categories = [
@@ -33,7 +32,7 @@ export default function EventsCalendar() {
       ...new Set(
         events
           .filter((event) => event.category === category)
-          .map((event) => event.country)
+          .map((event) => event.country),
       ),
     ].sort();
   }, [category]);
@@ -43,16 +42,12 @@ export default function EventsCalendar() {
       .filter((event) => {
         const matchesCategory = event.category === category;
 
-        const matchesCountry =
-          country === "all" || event.country === country;
+        const matchesCountry = country === "all" || event.country === country;
 
         const matchesStatus =
-          activeTab === "Upcoming"
-            ? event.date >= today
-            : event.date < today;
+          activeTab === "Upcoming" ? event.date >= today : event.date < today;
 
-        const matchesRidersClip =
-          !ridersClipOnly || event.ridersClip === true;
+        const matchesRidersClip = !ridersClipOnly || event.ridersClip === true;
 
         return (
           matchesCategory &&
@@ -73,62 +68,70 @@ export default function EventsCalendar() {
       });
   }, [category, country, activeTab, ridersClipOnly, today]);
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [category, country, activeTab, ridersClipOnly]);
-
   const totalPages = Math.ceil(filteredEvents.length / ITEMS_PER_PAGE);
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
 
   const currentEvents = filteredEvents.slice(
     startIndex,
-    startIndex + ITEMS_PER_PAGE
+    startIndex + ITEMS_PER_PAGE,
   );
 
   const changeCategory = (newCategory) => {
     setCategory(newCategory);
     setCountry("all");
+    setCurrentPage(1);
+  };
+
+  const changeStatus = (newStatus) => {
+    setActiveTab(newStatus);
+    setCurrentPage(1);
+  };
+
+  const changeCountry = (newCountry) => {
+    setCountry(newCountry);
+    setCurrentPage(1);
+  };
+
+  const toggleRidersClipFilter = () => {
+    setRidersClipOnly((isEnabled) => !isEnabled);
+    setCurrentPage(1);
   };
 
   return (
     <section className="w-full bg-[#0B1D30] px-4 py-8 text-white sm:px-8 sm:py-12 lg:px-16">
       <div className="mx-auto max-w-7xl flex flex-col gap-6">
-
         {/* Heading */}
         <div className="flex flex-col gap-4 border-b border-[#2D66A8]/30 pb-5 lg:flex-row lg:items-end lg:justify-between">
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h2 className="text-2xl font-bold sm:text-3xl">
-            EVENTS CALENDAR
-          </h2>
-          <p className="rounded-md border border-[#2D66A8]/40 bg-[#10263D] px-3 py-1.5 text-xs font-semibold text-[#AAB6C4] sm:text-sm">
-            Session 2026-27
-          </p>
-        </div>
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h2 className="text-2xl font-bold sm:text-3xl">EVENTS CALENDAR</h2>
+            <p className="rounded-md border border-[#2D66A8]/40 bg-[#10263D] px-3 py-1.5 text-xs font-semibold text-[#AAB6C4] sm:text-sm">
+              Session 2026-27
+            </p>
+          </div>
 
-        {/* Category Tabs */}
-        <div className="flex flex-wrap gap-2 sm:gap-3">
-          {categories.map((item) => (
-            <button
-              key={item.value}
-              onClick={() => changeCategory(item.value)}
-              className={`rounded-md px-3 py-2.5 text-xs font-semibold transition sm:px-5 sm:py-3 sm:text-sm ${
-                category === item.value
-                  ? "bg-[#2D66A8] text-white shadow-lg shadow-[#2D66A8]/20"
-                  : "border border-[#2D66A8]/20 bg-[#10263D] text-[#AAB6C4] hover:border-[#4386CC]/60 hover:bg-[#2D66A8]/20 hover:text-white"
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
+          {/* Category Tabs */}
+          <div className="flex flex-wrap gap-2 sm:gap-3">
+            {categories.map((item) => (
+              <button
+                key={item.value}
+                onClick={() => changeCategory(item.value)}
+                className={`rounded-md px-3 py-2.5 text-xs font-semibold transition sm:px-5 sm:py-3 sm:text-sm ${
+                  category === item.value
+                    ? "bg-[#2D66A8] text-white shadow-lg shadow-[#2D66A8]/20"
+                    : "border border-[#2D66A8]/20 bg-[#10263D] text-[#AAB6C4] hover:border-[#4386CC]/60 hover:bg-[#2D66A8]/20 hover:text-white"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Upcoming / Passed / Riders Clip */}
         <div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-
           <div className="flex flex-wrap gap-2">
             <button
-              onClick={() => setActiveTab("Upcoming")}
+              onClick={() => changeStatus("Upcoming")}
               className={`rounded-md px-4 py-2.5 text-xs font-semibold sm:px-5 sm:text-sm ${
                 activeTab === "Upcoming"
                   ? "bg-[#2D66A8] text-white"
@@ -139,7 +142,7 @@ export default function EventsCalendar() {
             </button>
 
             <button
-              onClick={() => setActiveTab("Passed")}
+              onClick={() => changeStatus("Passed")}
               className={`rounded-md px-4 py-2.5 text-xs font-semibold sm:px-5 sm:text-sm ${
                 activeTab === "Passed"
                   ? "bg-[#2D66A8] text-white"
@@ -151,7 +154,7 @@ export default function EventsCalendar() {
 
             {/* Riders Clip Filter */}
             <button
-              onClick={() => setRidersClipOnly((value) => !value)}
+              onClick={toggleRidersClipFilter}
               aria-pressed={ridersClipOnly}
               className={`flex items-center gap-2 rounded-md border px-4 py-2.5 text-xs font-semibold transition sm:px-5 sm:text-sm ${
                 ridersClipOnly
@@ -173,7 +176,7 @@ export default function EventsCalendar() {
             <select
               id="country"
               value={country}
-              onChange={(e) => setCountry(e.target.value)}
+              onChange={(event) => changeCountry(event.target.value)}
               className="min-w-0 flex-1 rounded-md border border-[#2D66A8]/30 bg-[#10263D] px-3 py-2.5 text-sm text-white outline-none transition focus:border-[#4386CC] focus:ring-2 focus:ring-[#4386CC]/20 sm:flex-none sm:px-4"
             >
               <option value="all">All Countries</option>
@@ -190,7 +193,6 @@ export default function EventsCalendar() {
         {/* Events Table */}
         <div className="hidden overflow-hidden rounded-lg border border-[#2D66A8]/30 bg-[#071525]/60 shadow-xl shadow-black/10 lg:block">
           <table className="w-full border-collapse text-left">
-
             <thead className="bg-[#10263D]">
               <tr className="text-xs uppercase tracking-wider text-[#AAB6C4]">
                 <th className="px-4 py-4 font-semibold xl:px-6">Round</th>
@@ -220,7 +222,6 @@ export default function EventsCalendar() {
                     {/* Race with Flag and Country / City */}
                     <td className="px-4 py-4 xl:px-6">
                       <div className="flex items-center gap-3">
-
                         <div className="h-8 w-11 shrink-0 overflow-hidden rounded border border-[#2D66A8]/30 bg-[#10263D]">
                           <img
                             src={event.flag}
@@ -239,7 +240,6 @@ export default function EventsCalendar() {
                             {event.country} - {event.city}
                           </span>
                         </div>
-
                       </div>
                     </td>
 
@@ -328,11 +328,15 @@ export default function EventsCalendar() {
                   <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#2D66A8]/20 pt-3 text-xs">
                     <div>
                       <p className="text-[#AAB6C4]">Round</p>
-                      <p className="mt-1 font-semibold text-[#4386CC]">{event.round}</p>
+                      <p className="mt-1 font-semibold text-[#4386CC]">
+                        {event.round}
+                      </p>
                     </div>
                     <div>
                       <p className="text-[#AAB6C4]">Date</p>
-                      <p className="mt-1 text-white">{formatDate(event.date)}</p>
+                      <p className="mt-1 text-white">
+                        {formatDate(event.date)}
+                      </p>
                     </div>
                     <div className="col-span-2">
                       <p className="text-[#AAB6C4]">Category</p>
@@ -351,10 +355,8 @@ export default function EventsCalendar() {
 
         {/* Results and Pagination */}
         <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-
           <p className="text-sm text-[#AAB6C4]">
-            Showing{" "}
-            {filteredEvents.length === 0 ? 0 : startIndex + 1}
+            Showing {filteredEvents.length === 0 ? 0 : startIndex + 1}
             {" - "}
             {Math.min(startIndex + ITEMS_PER_PAGE, filteredEvents.length)}
             {" of "}
@@ -384,7 +386,7 @@ export default function EventsCalendar() {
                   >
                     {page}
                   </button>
-                )
+                ),
               )}
 
               <button
@@ -397,7 +399,6 @@ export default function EventsCalendar() {
             </div>
           )}
         </div>
-
       </div>
     </section>
   );

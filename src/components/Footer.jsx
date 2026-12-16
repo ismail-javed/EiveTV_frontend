@@ -1,42 +1,24 @@
-
-import React, { useState } from "react";
-import  logos from "../assets/eiev-home-logos-icons/logos/logo-eievtv.png";
+import { useState } from "react";
+import logos from "../assets/eiev-home-logos-icons/logos/logo-eievtv.png";
 
 const footerLinks = [
   {
     title: "SPORT",
-    links: [
-      "Endurance",
-      "Jumping",
-      "Flat Racing",
-      "Camel Racing",
-      "EQUINFC",
-    ],
+    links: ["Endurance", "Jumping", "Flat Racing", "Camel Racing", "EQUINFC"],
   },
   {
     title: "WATCH",
-    links: [
-      "EIEV TV",
-      "Riders Clips",
-      "EQUIN.C",
-      "News",
-    ],
+    links: ["EIEV TV", "Riders Clips", "EQUIN.C", "News"],
   },
   {
     title: "EIEV",
-    links: [
-      "Contact",
-      "About EIEV",
-      "Media Accreditation",
-    ],
+    links: ["Contact", "About EIEV", "Media Accreditation"],
   },
 ];
 
 const FooterLinkColumn = ({ title, links }) => (
   <div className="flex flex-col gap-5">
-    <h3 className="text-xs font-bold tracking-[2px] text-white">
-      {title}
-    </h3>
+    <h3 className="text-xs font-bold tracking-[2px] text-white">{title}</h3>
 
     <ul className="flex flex-col gap-3">
       {links.map((link) => (
@@ -105,7 +87,6 @@ const RaceAlerts = () => {
 const Footer = () => {
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-[#08182B] text-white">
-
       {/* Decorative Background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -right-40 -top-48 h-96 w-96 rounded-full bg-[var(--brand-blue)]/10 blur-3xl" />
@@ -113,13 +94,10 @@ const Footer = () => {
       </div>
 
       <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10 lg:py-14">
-
         {/* Main Footer Content */}
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-
           {/* Brand Column */}
           <div className="flex flex-col gap-5 lg:col-span-3">
-
             {/* Replace with your actual EIEV logo */}
             <a href="/" className="inline-flex w-fit items-center">
               <img
@@ -130,10 +108,9 @@ const Footer = () => {
             </a>
 
             <p className="max-w-sm text-sm leading-relaxed text-[var(--text-muted)]">
-              The digital home of equestrian sports — live racing,
-              results and storytelling from the Emirates and beyond.
+              The digital home of equestrian sports — live racing, results and
+              storytelling from the Emirates and beyond.
             </p>
-
           </div>
 
           {/* Navigation Columns */}
@@ -142,10 +119,7 @@ const Footer = () => {
               key={column.title}
               className="lg:col-span-2 lg:border-l lg:border-white/10 lg:pl-8"
             >
-              <FooterLinkColumn
-                title={column.title}
-                links={column.links}
-              />
+              <FooterLinkColumn title={column.title} links={column.links} />
             </div>
           ))}
 
@@ -153,15 +127,12 @@ const Footer = () => {
           <div className="lg:col-span-3 lg:border-l lg:border-white/10 lg:pl-8">
             <RaceAlerts />
           </div>
-
         </div>
-
       </div>
 
       {/* Bottom Copyright Bar */}
       <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-5 py-6 sm:px-8 md:flex-row md:items-center lg:px-10">
-
           <p className="text-xs text-[var(--text-muted)]">
             © {new Date().getFullYear()} EIEV TV. All rights reserved.
           </p>
@@ -183,10 +154,8 @@ const Footer = () => {
               Cookie Settings
             </a>
           </div>
-
         </div>
       </div>
-
     </footer>
   );
 };

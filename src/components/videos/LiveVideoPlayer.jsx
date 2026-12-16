@@ -1,4 +1,3 @@
-
 import { useRef, useState } from "react";
 import { Play, Pause, Volume2, Maximize } from "lucide-react";
 
@@ -75,7 +74,6 @@ export default function LiveVideoPlayer({ channel }) {
             Watching: {channel.name}
           </span>
         </div>
-
       </div>
 
       <div className="flex items-center justify-between gap-3 px-3 py-3 sm:px-4 sm:py-4">

@@ -7,7 +7,6 @@ import NewsSection from "./components/NewsSection";
 import Footer from "./components/Footer";
 import OurPartners from "./components/OurPartners";
 
-
 function App() {
   return (
     <main className="min-h-screen bg-[#090909] text-white">

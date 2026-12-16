@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Play, Clock, ArrowRight } from "lucide-react";
 
@@ -34,8 +33,7 @@ const videos = [
   {
     id: 4,
     title: "Arabian Horse Championship",
-    description:
-      "Discover the beauty and performance of Arabian horses.",
+    description: "Discover the beauty and performance of Arabian horses.",
     duration: "10:15",
     thumbnail:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRA4-VC2rRVTE15p0IFZqoXO0988yJVkh4HWYXC5fZd3g&s=10",
@@ -91,7 +89,6 @@ export default function EIEVTV() {
       <div className="mx-auto max-w-[1500px]">
         {/* Header */}
         <div className="mb-8 flex items-end justify-between gap-4 border-b border-[#2879bd]/60 pb-5 sm:mb-8">
-         
           <div>
             <h2 className="border-l-4 border-[#FF0000] pl-3 text-3xl font-black italic tracking-tight sm:text-6xl lg:text-7xl">
               EIEV TV
@@ -125,56 +122,54 @@ export default function EIEVTV() {
                 const isSelected = selectedVideo.id === video.id;
 
                 return (
-                                  
-                <button
-                  key={video.id}
-                  type="button"
-                  onClick={() => setSelectedVideo(video)}
-                  aria-pressed={isSelected}
-                  className={`flex w-full gap-3 rounded-lg border p-2 text-left transition-all duration-200 ${
-                    isSelected
-                      ? "border-red-500 bg-red-600/20 shadow-[0_0_15px_rgba(239,68,68,0.2)]"
-                      : "border-transparent bg-[#091c30]/90 hover:border-red-500 hover:bg-red-600/20"
-                  }`}
-                >
-                  {/* Thumbnail */}
-                  <div className="relative h-[90px] w-[135px] shrink-0 overflow-hidden rounded-md bg-[#102940] sm:h-[100px] sm:w-[155px]">
-                    <img
-                      src={video.thumbnail}
-                      alt={video.title}
-                      className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
-                      loading="lazy"
-                    />
+                  <button
+                    key={video.id}
+                    type="button"
+                    onClick={() => setSelectedVideo(video)}
+                    aria-pressed={isSelected}
+                    className={`flex w-full gap-3 rounded-lg border p-2 text-left transition-all duration-200 ${
+                      isSelected
+                        ? "border-red-500 bg-red-600/20 shadow-[0_0_15px_rgba(239,68,68,0.2)]"
+                        : "border-transparent bg-[#091c30]/90 hover:border-red-500 hover:bg-red-600/20"
+                    }`}
+                  >
+                    {/* Thumbnail */}
+                    <div className="relative h-[90px] w-[135px] shrink-0 overflow-hidden rounded-md bg-[#102940] sm:h-[100px] sm:w-[155px]">
+                      <img
+                        src={video.thumbnail}
+                        alt={video.title}
+                        className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+                        loading="lazy"
+                      />
 
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/20">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black/60">
-                        <Play size={15} fill="white" />
+                      <div className="absolute inset-0 flex items-center justify-center bg-black/20">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black/60">
+                          <Play size={15} fill="white" />
+                        </span>
+                      </div>
+
+                      <span className="absolute bottom-1.5 right-1.5 rounded bg-black/85 px-1.5 py-1 text-[10px] font-bold text-white">
+                        {video.duration}
                       </span>
                     </div>
 
-                    <span className="absolute bottom-1.5 right-1.5 rounded bg-black/85 px-1.5 py-1 text-[10px] font-bold text-white">
-                      {video.duration}
-                    </span>
-                  </div>
+                    {/* Details */}
+                    <div className="flex min-w-0 flex-1 flex-col justify-center py-1">
+                      <h4 className="line-clamp-2 text-sm font-bold leading-5 text-white">
+                        {video.title}
+                      </h4>
 
-                  {/* Details */}
-                  <div className="flex min-w-0 flex-1 flex-col justify-center py-1">
-                    <h4 className="line-clamp-2 text-sm font-bold leading-5 text-white">
-                      {video.title}
-                    </h4>
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-[17px] text-slate-300">
+                        {video.description}
+                      </p>
 
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-[17px] text-slate-300">
-                      {video.description}
-                    </p>
-
-                    {isSelected && (
-                      <span className="mt-2 text-[10px] font-extrabold uppercase tracking-wider text-red-400">
-                        Now Playing
-                      </span>
-                    )}
-                  </div>
-                </button>
-
+                      {isSelected && (
+                        <span className="mt-2 text-[10px] font-extrabold uppercase tracking-wider text-red-400">
+                          Now Playing
+                        </span>
+                      )}
+                    </div>
+                  </button>
                 );
               })}
             </div>

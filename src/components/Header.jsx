@@ -1,7 +1,6 @@
-
 import { Search, Menu, X, Languages, ChevronDown } from "lucide-react";
 import { useState } from "react";
-import  logos from "../assets/eiev-home-logos-icons/logos/logo-eievtv.png";
+import logos from "../assets/eiev-home-logos-icons/logos/logo-eievtv.png";
 
 const navLinks = [
   "HOME",
@@ -14,7 +13,6 @@ const navLinks = [
   "EIVE.TV",
   "NEWS",
   "CONTACT",
-
 ];
 
 function LanguageSelector({ selectedLanguage, onSelect }) {
@@ -31,7 +29,10 @@ function LanguageSelector({ selectedLanguage, onSelect }) {
         className="flex items-center gap-2 rounded-md border border-[#2D66A8]/30 px-3 py-2 text-sm text-gray-200 transition hover:border-[#4386CC] hover:text-white"
       >
         <Languages size={17} aria-hidden="true" />
-        <span lang={selectedLanguage} dir={selectedLanguage === "ar" ? "rtl" : "ltr"}>
+        <span
+          lang={selectedLanguage}
+          dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
+        >
           {selectedLanguage === "ar" ? "العربية" : "English"}
         </span>
         <ChevronDown size={14} aria-hidden="true" />
@@ -85,15 +86,14 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-[#2D66A8]/30 bg-[#071525] text-white">
       <div className="max-w-[1400px] mx-auto px-5 lg:px-10">
         <div className="h-20 flex items-center justify-between gap-5 border-b border-[#2D66A8]/30">
-
           {/* Logo */}
-            <a href="/" className="flex shrink-0 items-center py-3">
-                <img
-                    src={logos}
-                    alt="EIEV.TV"
-                    className="h-auto w-40 object-contain md:w-48 xl:w-40"
-                />
-            </a>
+          <a href="/" className="flex shrink-0 items-center py-3">
+            <img
+              src={logos}
+              alt="EIEV.TV"
+              className="h-auto w-40 object-contain md:w-48 xl:w-40"
+            />
+          </a>
 
           {/* Desktop Navigation */}
           <nav className="hidden shrink-0 flex-nowrap items-center gap-3 xl:flex 2xl:gap-5">
@@ -120,7 +120,7 @@ export default function Header() {
             />
 
             <button className="bg-red-600 hover:bg-red-700 px-5 py-3 text-xs font-bold tracking-wider transition">
-             WATCH LIVE
+              WATCH LIVE
             </button>
           </div>
 

@@ -19,7 +19,9 @@ export default function NewsImageCard({ image, variant }) {
         />
       </div>
 
-      <div className={isFeatured ? "p-3" : "flex min-w-0 flex-col justify-center"}>
+      <div
+        className={isFeatured ? "p-3" : "flex min-w-0 flex-col justify-center"}
+      >
         <h4 className="text-sm font-semibold text-white line-clamp-2">
           {image.title}
         </h4>

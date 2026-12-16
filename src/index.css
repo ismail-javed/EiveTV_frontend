@@ -1,16 +1,14 @@
 @import "tailwindcss";
 
-@import "tailwindcss";
-
 :root {
-  --brand-blue: #2D66A8;
-  --brand-blue-light: #4386CC;
-  --brand-silver: #C2C3C7;
+  --brand-blue: #2d66a8;
+  --brand-blue-light: #4386cc;
+  --brand-silver: #c2c3c7;
   --bg-main: #071525;
-  --bg-section: #0B1D30;
-  --bg-card: #10263D;
-  --text-main: #FFFFFF;
-  --text-muted: #AAB6C4;
+  --bg-section: #0b1d30;
+  --bg-card: #10263d;
+  --text-main: #ffffff;
+  --text-muted: #aab6c4;
 }
 
 * {

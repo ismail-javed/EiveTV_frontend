@@ -1,4 +1,3 @@
-
 import { useRef, useState } from "react";
 import { Play, Pause, Volume2, Maximize } from "lucide-react";
 
@@ -50,16 +49,16 @@ export default function LiveVideoPlayer({ channel }) {
         </div>
 
         <button
-  onClick={togglePlayback}
-  aria-label={playing ? "Pause video" : "Play video"}
-  className="absolute inset-0 m-auto flex h-12 w-12 items-center justify-center rounded-full transition hover:scale-110 sm:h-16 sm:w-16"
->
-  {playing ? (
-    <Pause fill="white" size={28} />
-  ) : (
-    <Play fill="white" size={28} />
-  )}
-</button>
+          onClick={togglePlayback}
+          aria-label={playing ? "Pause video" : "Play video"}
+          className="absolute inset-0 m-auto flex h-12 w-12 items-center justify-center rounded-full transition hover:scale-110 sm:h-16 sm:w-16"
+        >
+          {playing ? (
+            <Pause fill="white" size={28} />
+          ) : (
+            <Play fill="white" size={28} />
+          )}
+        </button>
       </div>
 
       <div className="flex items-center justify-between gap-3 px-3 py-3 sm:px-4 sm:py-4">

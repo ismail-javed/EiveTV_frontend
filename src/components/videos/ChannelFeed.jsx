@@ -1,4 +1,3 @@
-
 export default function ChannelFeed({ channels, activeChannel, onSelect }) {
   return (
     <div className="mt-5">
@@ -32,9 +31,7 @@ export default function ChannelFeed({ channels, activeChannel, onSelect }) {
                     className="max-h-14 max-w-full object-contain"
                   />
                 ) : (
-                  <span className="text-xs text-[#AAB6C4]">
-                    Channel Logo
-                  </span>
+                  <span className="text-xs text-[#AAB6C4]">Channel Logo</span>
                 )}
               </div>
 
@@ -51,9 +48,7 @@ export default function ChannelFeed({ channels, activeChannel, onSelect }) {
               </div>
 
               {/* Channel Name */}
-              <p className="text-white text-xs font-bold">
-                {channel.name}
-              </p>
+              <p className="text-white text-xs font-bold">{channel.name}</p>
             </button>
           );
         })}
