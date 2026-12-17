@@ -1,10 +1,21 @@
 import { useRef, useState } from "react";
 import { Play, Pause, Volume2, Maximize } from "lucide-react";
 
+function getYouTubeVideoId(value) {
+  const match = value.match(
+    /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/i,
+  );
+
+  return match ? match[1] : value;
+}
+
 export default function LiveVideoPlayer({ channel }) {
   const videoRef = useRef(null);
   const playerRef = useRef(null);
   const [playing, setPlaying] = useState(false);
+  const youtubeVideoId = channel.youtubeVideoId
+    ? getYouTubeVideoId(channel.youtubeVideoId)
+    : null;
 
   const togglePlayback = async () => {
     if (!videoRef.current) return;
@@ -29,10 +40,10 @@ export default function LiveVideoPlayer({ channel }) {
   return (
     <div className="bg-[#10263D] rounded-xl overflow-hidden border border-white/10">
       <div ref={playerRef} className="relative aspect-video bg-black">
-        {channel.youtubeVideoId ? (
+        {youtubeVideoId ? (
           <iframe
             key={channel.id}
-            src={`https://www.youtube.com/embed/${channel.youtubeVideoId}?rel=0`}
+            src={`https://www.youtube.com/embed/${youtubeVideoId}?rel=0`}
             title={`${channel.name} live stream`}
             className="h-full w-full"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

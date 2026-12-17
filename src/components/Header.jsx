@@ -15,28 +15,29 @@ const navLinks = [
   "CONTACT",
 ];
 
-function LanguageSelector({ selectedLanguage, onSelect }) {
-  const [isOpen, setIsOpen] = useState(false);
+  function LanguageSelector ({ selectedLanguage, onSelect }) 
+  {
+    const [isOpen, setIsOpen] = useState(false);
 
-  return (
+      return (
     <div className="relative">
-      <button
-        type="button"
-        aria-label="Select language"
-        aria-haspopup="menu"
-        aria-expanded={isOpen}
-        onClick={() => setIsOpen((open) => !open)}
-        className="flex items-center gap-2 rounded-md border border-[#2D66A8]/30 px-3 py-2 text-sm text-gray-200 transition hover:border-[#4386CC] hover:text-white"
-      >
-        <Languages size={17} aria-hidden="true" />
-        <span
-          lang={selectedLanguage}
-          dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
+        <button
+          type="button"
+          aria-label="Select language"
+          aria-haspopup="menu"
+          aria-expanded={isOpen}
+          onClick={() => setIsOpen ( (open) => !open)}
+          className="flex items-center gap-2 rounded-md border border-[#2D66A8]/30 px-3 py-2 text-sm text-gray-200 transition hover:border-[#4386CC] hover:text-white"
         >
-          {selectedLanguage === "ar" ? "العربية" : "English"}
-        </span>
-        <ChevronDown size={14} aria-hidden="true" />
-      </button>
+          <Languages size={17} aria-hidden="true" />
+          <span
+            lang={selectedLanguage}
+            dir={selectedLanguage === "ar" ? "rtl" : "ltr"}
+          >
+            {selectedLanguage === "ar" ? "العربية" : "English"}
+          </span>
+          <ChevronDown size={14} aria-hidden="true" />
+        </button>
 
       {isOpen && (
         <div
@@ -78,14 +79,14 @@ function LanguageSelector({ selectedLanguage, onSelect }) {
   );
 }
 
-export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [selectedLanguage, setSelectedLanguage] = useState("ar");
+export default function Header() 
+{
+    const [menuOpen, setMenuOpen] = useState(false);
+      const [selectedLanguage, setSelectedLanguage] = useState("ar");
 
-  return (
-    <header className="sticky top-0 z-50 border-b border-[#2D66A8]/30 bg-[#071525] text-white">
-      <div className="max-w-[1400px] mx-auto px-5 lg:px-10">
-        <div className="h-20 flex items-center justify-between gap-5 border-b border-[#2D66A8]/30">
+   return (
+  <header className="sticky top-0 z-50 border-b border-[#2D66A8]/30 bg-[#071525] text-white">
+    <div className="mx-auto flex h-20 max-w-[1400px] items-center justify-between gap-5 px-5 lg:px-10">
           {/* Logo */}
           <a href="/" className="flex shrink-0 items-center py-3">
             <img
@@ -95,12 +96,12 @@ export default function Header() {
             />
           </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden shrink-0 flex-nowrap items-center gap-3 xl:flex 2xl:gap-5">
+          {/* Desk */}
+          <nav className=" hidden shrink-0 flex-nowrap items-center gap-3 xl:flex 2xl:gap-5">
             {navLinks.map((link) => (
               <a
                 key={link}
-                href="#"
+                href=""
                 className="relative whitespace-nowrap py-2 text-xs font-semibold tracking-wider text-gray-300 transition-colors hover:text-[#4386CC] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[#4386CC] after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:after:scale-x-100"
               >
                 {link}
@@ -108,8 +109,9 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* Right Actions */}
+          
           <div className="hidden shrink-0 items-center gap-4 xl:flex">
+            
             <button aria-label="Search">
               <Search size={19} />
             </button>
@@ -134,7 +136,7 @@ export default function Header() {
           </button>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* Mob*/}
         {menuOpen && (
           <nav className="xl:hidden pb-5 flex flex-col gap-4">
             <LanguageSelector
@@ -144,7 +146,7 @@ export default function Header() {
             {navLinks.map((link) => (
               <a
                 key={link}
-                href="#"
+                href=""
                 onClick={() => setMenuOpen(false)}
                 className="relative w-fit py-1 text-sm font-semibold text-gray-300 transition-colors hover:text-[#4386CC] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-[#4386CC] after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:after:scale-x-100"
               >
@@ -156,7 +158,7 @@ export default function Header() {
             </button>
           </nav>
         )}
-      </div>
+      
     </header>
   );
 }

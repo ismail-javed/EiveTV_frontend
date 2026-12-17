@@ -9,10 +9,9 @@ export default function HeroVideo() {
 
   return (
     <section className="bg-[#071525] px-4 py-8 text-white sm:px-6 sm:py-10 lg:px-10">
-      <div className="max-w-[1400px] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* LEFT: LIVE VIDEO PLAYER */}
-          <div className="lg:col-span-8 min-w-0">
+      <div className="mx-auto max-w-[1400px]">
+        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-8">
             <LiveVideoPlayer channel={activeChannel} />
 
             <ChannelFeed
@@ -22,8 +21,7 @@ export default function HeroVideo() {
             />
           </div>
 
-          {/* RIGHT: NEWS VIDEOS */}
-          <div className="lg:col-span-4 min-w-0">
+          <div className="min-w-0 lg:col-span-4">
             <NewsSidebar />
           </div>
         </div>

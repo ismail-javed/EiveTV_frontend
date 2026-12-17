@@ -8,7 +8,7 @@ export const channels = [
     name: "YAS TV",
     status: "OFF AIR",
     logo: yasTvLogo,
-    youtubeVideoId: "C8SHqoYr22k",
+    youtubeVideoId: "https://www.youtube.com/watch?v=wIYD42DV3Ro",
   },
   {
     id: 2,

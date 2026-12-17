@@ -6,8 +6,7 @@ export const newsImages = [
       "Sultan mohammed khalifa Al Yahuai become the first Emarati FEI Vice President",
     description: "updated 3 days ago",
     image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSQOnZRcA4y8vX5gvn7uAmks6BzOG-wYTH9nZsrXi1KQ&s=10",
-  },
+"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcm7vbH6NcgHszz3yZCQtxcH6vseYRsQI-mHATp7b6z49X_2EC1hJ4Iufj&s=10"  },
   {
     id: 2,
     featured: false,

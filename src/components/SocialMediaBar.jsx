@@ -7,12 +7,12 @@ import youtube from "../assets/eiev-home-logos-icons/icons/white/youtube.svg";
 import tiktok from "../assets/eiev-home-logos-icons/icons/white/tiktok.svg";
 
 const socialLinks = [
-  { name: "Instagram", icon: instagram, url: "#" },
-  { name: "Facebook", icon: facebook, url: "#" },
-  { name: "X", icon: x, url: "#" },
-  { name: "YouTube", icon: youtube, url: "#" },
-  { name: "TikTok", icon: tiktok, url: "#" },
-  { name: "LinkedIn", icon: null, url: "#" },
+  { name: "Instagram", icon: instagram, url: "" },
+  { name: "Facebook", icon: facebook, url: "" },
+  { name: "X", icon: x, url: "" },
+  { name: "YouTube", icon: youtube, url: "" },
+  { name: "TikTok", icon: tiktok, url: "" },
+  { name: "LinkedIn", icon: null, url: "" },
 ];
 
 export default function SocialMediaBar() {
@@ -23,7 +23,7 @@ export default function SocialMediaBar() {
       setVisible(window.scrollY <= 20);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener(" scroll ", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -33,37 +33,35 @@ export default function SocialMediaBar() {
         visible ? "max-h-16 opacity-100" : "max-h-0 opacity-0"
       }`}
     >
-      <div className="max-w-[1400px] mx-auto px-5 lg:px-10 min-h-12 flex items-center justify-between gap-4">
-        <p className="text-[10px] sm:text-xs font-semibold tracking-[0.18em] text-[#C2C3C7]">
+      <div className="mx-auto flex min-h-12 max-w-[1400px] items-center justify-between gap-4 px-5 lg:px-10">
+  <p className="text-[10px] font-semibold tracking-[0.18em] text-[#C2C3C7] sm:text-xs">
           THE DIGITAL HOME OF EQUESTRIAN SPORTS
         </p>
 
-        <div className="flex items-center gap-3 sm:gap-5">
-          {socialLinks.map((social) => {
-            const Icon = social.icon;
+       
+<div className="flex items-center gap-3 sm:gap-5">
+  {socialLinks.map((social) => (
+    <a
+      key={social.name}
+      href={social.url}
+      aria-label={social.name}
+      className="transition hover:opacity-70"
+    >
+      {social.icon ? (
+        <img
+          src={social.icon}
+          alt=""
+          className="h-4 w-4 object-contain sm:h-5 sm:w-5"
+        />
+      ) : (
+        <span className="text-xs font-bold" aria-hidden="true">
+          in
+        </span>
+      )}
+    </a>
+  ))}
+</div>
 
-            return (
-              <a
-                key={social.name}
-                href={social.url}
-                aria-label={social.name}
-                className="transition hover:opacity-70"
-              >
-                {typeof Icon === "string" ? (
-                  <img
-                    src={Icon}
-                    alt=""
-                    className="h-4 w-4 object-contain sm:h-5 sm:w-5"
-                  />
-                ) : (
-                  <span className="text-xs font-bold" aria-hidden="true">
-                    in
-                  </span>
-                )}
-              </a>
-            );
-          })}
-        </div>
       </div>
     </div>
   );

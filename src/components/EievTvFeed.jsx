@@ -6,7 +6,7 @@ const videos = [
     id: 1,
     title: "Desert Endurance Championship Highlights",
     description:
-      "Watch the best moments from the latest endurance championship.",
+      "Watch the best-moments from the latest0-endurance championship.",
     duration: "08:45",
     thumbnail:
       "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=700",
@@ -15,7 +15,7 @@ const videos = [
   {
     id: 2,
     title: "International Show Jumping Competition",
-    description: "Top riders compete in an exciting show jumping event.",
+    description: "Top riders compete in an exciting show the  jumping event.",
     duration: "12:30",
     thumbnail:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRA4-VC2rRVTE15p0IFZqoXO0988yJVkh4HWYXC5fZd3g&s=10",
@@ -24,7 +24,7 @@ const videos = [
   {
     id: 3,
     title: "Behind the Scenes – Equestrian Life",
-    description: "A closer look at the riders, horses and teams.",
+    description: "A closer look at the riders horses and teams.",
     duration: "06:20",
     thumbnail:
       "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=700",
@@ -73,7 +73,6 @@ export default function EIEVTV() {
 
   return (
     <section className="relative isolate w-full overflow-hidden bg-[#061629] px-4 py-8 text-white sm:px-8 sm:py-12 lg:px-16 lg:py-16">
-      {/* Background decoration */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_10%,rgba(35,105,174,0.22),transparent_42%)]" />
 
@@ -87,13 +86,10 @@ export default function EIEVTV() {
       </div>
 
       <div className="mx-auto max-w-[1500px]">
-        {/* Header */}
         <div className="mb-8 flex items-end justify-between gap-4 border-b border-[#2879bd]/60 pb-5 sm:mb-8">
-          <div>
-            <h2 className="border-l-4 border-[#FF0000] pl-3 text-3xl font-black italic tracking-tight sm:text-6xl lg:text-7xl">
-              EIEV TV
-            </h2>
-          </div>
+          <h2 className="border-l-4 border-[#FF0000] pl-3 text-3xl font-black italic tracking-tight sm:text-6xl lg:text-7xl">
+            EIEV TV
+          </h2>
 
           <button
             type="button"
@@ -107,17 +103,13 @@ export default function EIEVTV() {
           </button>
         </div>
 
-        {/* Main layout */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7">
-          {/* Playlist */}
-          <div className="order-2 min-w-0 lg:order-1 lg:col-span-4">
-            <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-lg font-thin text-slate-400">
-                Video Playlist
-              </h3>
-            </div>
+        <div className=" grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7 ">
+          <div className=" order-2 min-w-0 lg:order-1 lg:col-span-4 ">
+            <h3 className=" mb-4 text-lg font-thin text-slate-400 ">
+              Video Playlist
+            </h3>
 
-            <div className="max-h-[570px] space-y-2.5 overflow-y-auto pr-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="max-h-[570px] space-y-2.5 overflow-y-auto pr-2 [scrollbar-width:none] [scrollbar ]:hidden">
               {videos.map((video) => {
                 const isSelected = selectedVideo.id === video.id;
 
@@ -127,19 +119,18 @@ export default function EIEVTV() {
                     type="button"
                     onClick={() => setSelectedVideo(video)}
                     aria-pressed={isSelected}
-                    className={`flex w-full gap-3 rounded-lg border p-2 text-left transition-all duration-200 ${
+                    className={`flex w-full gap-3 rounded-lg border p-2 text-left transition ${
                       isSelected
-                        ? "border-red-500 bg-red-600/20 shadow-[0_0_15px_rgba(239,68,68,0.2)]"
+                        ? "border-red-500 bg-red-600/20"
                         : "border-transparent bg-[#091c30]/90 hover:border-red-500 hover:bg-red-600/20"
                     }`}
                   >
-                    {/* Thumbnail */}
                     <div className="relative h-[90px] w-[135px] shrink-0 overflow-hidden rounded-md bg-[#102940] sm:h-[100px] sm:w-[155px]">
                       <img
                         src={video.thumbnail}
                         alt={video.title}
-                        className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
                         loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
                       />
 
                       <div className="absolute inset-0 flex items-center justify-center bg-black/20">
@@ -153,7 +144,6 @@ export default function EIEVTV() {
                       </span>
                     </div>
 
-                    {/* Details */}
                     <div className="flex min-w-0 flex-1 flex-col justify-center py-1">
                       <h4 className="line-clamp-2 text-sm font-bold leading-5 text-white">
                         {video.title}
@@ -164,7 +154,7 @@ export default function EIEVTV() {
                       </p>
 
                       {isSelected && (
-                        <span className="mt-2 text-[10px] font-extrabold uppercase tracking-wider text-red-400">
+                        <span className="mt-2 text-[10px] font-bold uppercase tracking-wider text-red-400">
                           Now Playing
                         </span>
                       )}
@@ -175,17 +165,14 @@ export default function EIEVTV() {
             </div>
           </div>
 
-          {/* Main video */}
           <div className="order-1 min-w-0 lg:order-2 lg:col-span-8">
             <div className="mb-3 flex items-center gap-3">
               <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#2699f5]" />
-
               <span className="text-sm font-extrabold uppercase tracking-wider text-[#35a5ff]">
                 Now Playing
               </span>
             </div>
 
-            {/* Video player */}
             <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-white/10 bg-black shadow-2xl">
               <iframe
                 key={selectedVideo.id}
@@ -198,7 +185,6 @@ export default function EIEVTV() {
               />
             </div>
 
-            {/* Video information */}
             <div className="px-1 pt-5">
               <div className="mb-3 flex flex-wrap items-center gap-4">
                 <span className="rounded-full border border-[#168ce0] bg-[#0b3456] px-3 py-1 text-xs font-extrabold text-[#35a5ff]">
