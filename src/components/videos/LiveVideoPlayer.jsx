@@ -38,7 +38,8 @@ export default function LiveVideoPlayer({ channel }) {
   };
 
   return (
-    <div className="bg-[#10263D] rounded-xl overflow-hidden border border-white/10">
+    <div className="bg-[#10263D] rounded-xl overflow-hidden border border-white/10 mb
+    ">
       <div ref={playerRef} className="relative aspect-video bg-black">
         {youtubeVideoId ? (
           <iframe
